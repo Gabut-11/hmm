@@ -1,0 +1,2358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>why</title>
+    <link rel="preload" href="audio/Bintang%20di%20surga.mp3" as="audio" type="audio/mpeg">
+    <style>
+        :root {
+            color-scheme: dark;
+            font-family: Arial, sans-serif;
+            background: #080808;
+            color: #f3f4f6;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+            align-items: center;
+            justify-items: start;
+            gap: clamp(24px, 5vw, 72px);
+            padding: 24px;
+            position: relative;
+            overflow-x: hidden;
+            background:
+                radial-gradient(ellipse at 82% 50%, #29292955 0, #1a1a1a44 20%, transparent 52%),
+                radial-gradient(ellipse at 8% 85%, #000000aa 0, transparent 40%),
+                radial-gradient(ellipse at 50% 0%, #30303022 0, transparent 58%),
+                radial-gradient(ellipse at 75% 48%, #202020 0, transparent 38%),
+                linear-gradient(135deg, #050505 0%, #151515 48%, #080808 100%);
+        }
+
+        main {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: calc(100vh - 48px);
+            min-height: 480px;
+            display: flex;
+            flex-direction: column;
+            padding: 28px;
+            border: 1px solid #ff9aa5cc;
+            border-radius: 18px;
+            background: linear-gradient(160deg, #34131d, #21121b 75%);
+            box-shadow: 0 0 0 1px #ff9aa566, 0 0 24px #ff637a33, 0 18px 50px #30030c99;
+        }
+
+        .particle-field {
+            position: fixed;
+            z-index: 0;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            bottom: -12px;
+            width: var(--size);
+            height: var(--size);
+            border-radius: 50%;
+            background: #ffe9ec;
+            box-shadow: 0 0 10px #fff, 0 0 22px #ff6a82;
+            opacity: 0;
+            animation: particleRise var(--duration) linear forwards;
+        }
+
+        .stage-particle-field {
+            position: absolute;
+            z-index: 0;
+            inset: 10px;
+            overflow: hidden;
+            border-radius: inherit;
+            pointer-events: none;
+        }
+
+        .stage-particle-field .particle {
+            background: #e4e9f2;
+            box-shadow: 0 0 9px #fff, 0 0 18px #aab8d2;
+        }
+
+        .song-border-particle-field {
+            position: absolute;
+            z-index: 2;
+            inset: 0;
+            overflow: hidden;
+            border-radius: inherit;
+            pointer-events: none;
+        }
+
+        .song-border-particle-field::before {
+            position: absolute;
+            inset: 1px;
+            border: 1px solid #ff758b99;
+            border-radius: inherit;
+            box-shadow: 0 0 12px #ff526022;
+            content: "";
+        }
+
+        .song-border-meteor {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 96px;
+            height: 4px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, transparent, #ff526044 48%, #ff9aaacc 82%, #fff 100%);
+            box-shadow: 0 0 10px #ff526077;
+            offset-path: inset(2px round 18px);
+            offset-anchor: 100% 50%;
+            offset-rotate: auto;
+            animation: songBorderMeteorTravel 10s linear infinite;
+        }
+
+        .song-border-meteor::after {
+            position: absolute;
+            top: 50%;
+            right: 0;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 0 6px #fff, 0 0 14px #ff5260, 0 0 24px #e53946;
+            content: "";
+            transform: translate(50%, -50%);
+        }
+
+        @keyframes particleRise {
+            0% {
+                transform: translate3d(0, 0, 0) scale(0.5);
+                opacity: 0;
+            }
+            12% {
+                opacity: var(--opacity);
+            }
+            100% {
+                transform: translate3d(var(--drift), -110vh, 0) scale(1.35);
+                opacity: 0;
+            }
+        }
+
+        @keyframes loveTextFloat {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 0, 0) scale(0.85);
+            }
+            10%, 28% {
+                opacity: var(--opacity);
+            }
+            100% {
+                opacity: 0;
+                transform: translate3d(var(--drift-x), var(--drift-y), 0) rotate(var(--rotation)) scale(1.12);
+            }
+        }
+
+        @keyframes loveTextFade {
+            from {
+                opacity: var(--opacity);
+            }
+            to {
+                opacity: 0;
+            }
+        }
+
+        @keyframes songBorderMeteorTravel {
+            from {
+                offset-distance: 0%;
+                opacity: 0;
+            }
+            8%, 92% {
+                opacity: 1;
+            }
+            to {
+                offset-distance: 100%;
+                opacity: 0;
+            }
+        }
+
+        .envelope-stage {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: calc(100vh - 48px);
+            min-height: 480px;
+            display: grid;
+            place-items: center;
+            padding: 28px;
+            border: 1px solid #ff9aa5cc;
+            border-radius: 18px;
+            background: linear-gradient(160deg, #282a30d9, #191b21e6 75%);
+            box-shadow: 0 0 0 1px #ff9aa566, 0 0 26px #dce1ed33, 0 18px 50px #16171d88;
+        }
+
+        .welcome-message {
+            position: absolute;
+            z-index: 7;
+            top: clamp(20px, 5vh, 52px);
+            left: 50%;
+            width: min(calc(100% - 24px), 650px);
+            margin: 0;
+            color: #92969d;
+            font-size: clamp(1.15rem, 3.7vw, 1.85rem);
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            line-height: 1.5;
+            text-align: center;
+            text-shadow: 0 0 10px #08090a, 0 0 24px #565b6355;
+            opacity: 0;
+            transform: translate(-50%, 10px);
+            pointer-events: none;
+        }
+
+        .welcome-message[hidden] {
+            display: none;
+        }
+
+        .welcome-message.is-visible {
+            animation: welcomeMessageReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .welcome-word {
+            display: inline-block;
+            margin-inline-end: 0.28em;
+            white-space: nowrap;
+        }
+
+        .welcome-character {
+            display: inline-block;
+            opacity: 0;
+            animation: welcomeCharacterReveal 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+            animation-delay: var(--character-delay);
+        }
+
+        .welcome-message.is-leaving {
+            animation: none;
+            opacity: 0;
+            transform: translate(-50%, -8px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .choice-panel {
+            position: relative;
+            width: min(100%, 440px);
+            display: grid;
+            gap: 16px;
+            padding: 18px;
+            border: 1px solid #ffd1d8ee;
+            border-radius: 22px;
+            background: linear-gradient(155deg, #ffffff1c, #500816aa);
+            box-shadow: 0 0 0 5px #ffb6c122, 0 0 24px #ff758d55, 0 18px 50px #30030c80, inset 0 0 24px #ffffff12;
+            backdrop-filter: blur(8px);
+        }
+
+        .choice-panel::before,
+        .choice-panel::after {
+            position: absolute;
+            z-index: 2;
+            pointer-events: none;
+            content: "";
+        }
+
+        .choice-panel::before {
+            top: -5px;
+            right: 14px;
+            left: 14px;
+            height: 10px;
+            border: 1px solid #ffd1d8;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #b80f2d, #ff91a4 20%, #ffdce2 50%, #ff91a4 80%, #b80f2d);
+            box-shadow: 0 0 10px #ff758d88;
+        }
+
+        .choice-panel::after {
+            top: -17px;
+            left: 50%;
+            width: 54px;
+            height: 26px;
+            background:
+                radial-gradient(ellipse 42% 48% at 25% 50%, #ffd1d8 0 48%, #c52a46 53% 62%, transparent 68%),
+                radial-gradient(ellipse 42% 48% at 75% 50%, #ffd1d8 0 48%, #c52a46 53% 62%, transparent 68%),
+                radial-gradient(ellipse at center, #e5395b 0 30%, #fff 32% 40%, transparent 42%);
+            filter: drop-shadow(0 2px 3px #65122688);
+            transform: translateX(-50%);
+        }
+
+        .choice-panel > *,
+        .waiting-card,
+        .envelope {
+            position: relative;
+            z-index: 1;
+        }
+
+        .choice-panel.is-exiting {
+            animation: none;
+            opacity: 0;
+            transform: translateY(-10px);
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .choice-panel[hidden],
+        .envelope[hidden],
+        .waiting-card[hidden] {
+            display: none;
+        }
+
+        .choice-button {
+            min-height: 76px;
+            padding: 18px 22px;
+            border: 1px solid #a52840;
+            border-radius: 16px;
+            background: linear-gradient(145deg, #fffefa, #f3e5e5);
+            box-shadow: 0 0 12px #ff9aa555, 0 12px 30px #34040c55, inset 0 1px 0 #fff;
+            color: #651226;
+            font: inherit;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+        }
+
+        .choice-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 0 3px #ff9aa566, 0 0 22px #ff758d99, 0 16px 34px #34040c77, inset 0 1px 0 #fff;
+        }
+
+        .choice-button:focus-visible {
+            outline: 3px solid #fff;
+            outline-offset: 4px;
+            box-shadow: 0 0 0 5px #ff9aa577, 0 0 24px #ff758daa, 0 12px 30px #34040c55, inset 0 1px 0 #fff;
+        }
+
+        .choice-button.selected {
+            border: 2px solid #90172f;
+            box-shadow: 0 0 0 4px #ff9aa588, 0 14px 36px #24020a99, inset 0 1px 0 #fff;
+            transform: scale(1.025);
+        }
+
+        .choice-button:disabled {
+            cursor: default;
+            opacity: 1;
+        }
+
+        .choice-wait-message {
+            margin: 0;
+            color: #ffe4e8;
+            font-size: 0.85rem;
+            letter-spacing: 0.03em;
+            text-align: center;
+            text-shadow: 0 0 8px #ff758d66;
+        }
+
+        .waiting-card {
+            width: min(100%, 440px);
+            padding: 22px;
+            border: 1px solid #fff;
+            border-radius: 16px;
+            background: #4a081bcc;
+            box-shadow: 0 0 18px #ff758d44, 0 16px 40px #30030c66, inset 0 1px 0 #ffffff22;
+            color: #fff;
+            animation: waitingCardIn 0.65s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+        }
+
+        .waiting-title {
+            margin: 0 0 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .waiting-progress {
+            height: 5px;
+            overflow: hidden;
+            border-radius: 999px;
+            background: #ffffff40;
+        }
+
+        .waiting-progress span {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #ffd8df, #fff);
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform 0.35s linear;
+        }
+
+        .letter-content {
+            position: absolute;
+            z-index: 8;
+            isolation: isolate;
+            top: 50%;
+            left: 50%;
+            display: flex;
+            flex-direction: column;
+            width: min(100%, 440px);
+            height: min(60vh, 310px);
+            min-height: 250px;
+            padding: 48px 32px 24px;
+            border: 1px solid #e6edf7;
+            border-radius: 16px;
+            background: linear-gradient(145deg, #080809, #18181a);
+            box-shadow:
+                0 0 0 1px #b9c0ca55,
+                0 0 16px #f4f4f477,
+                0 0 38px #f0f0f055,
+                inset 0 0 24px #ffffff18;
+            color: #f5f5f5;
+            touch-action: none;
+            user-select: none;
+            transform: translate(-50%, -50%);
+        }
+
+        .letter-content[hidden],
+        .letter-next[hidden],
+        .easter-egg-button[hidden] {
+            display: none;
+        }
+
+        .letter-content.is-opening {
+            animation: letterCardReveal 1.5s cubic-bezier(0.22, 0.68, 0.25, 1) both;
+        }
+
+        .letter-content.is-floating {
+            animation: letterCardFloat 3.6s ease-in-out infinite;
+        }
+
+        .letter-smile {
+            position: absolute;
+            z-index: 1;
+            top: 17px;
+            left: 21px;
+            width: 28px;
+            height: 22px;
+            color: #e8fcff;
+            opacity: 0.9;
+            pointer-events: none;
+        }
+
+        .letter-smile::before,
+        .letter-smile::after {
+            position: absolute;
+            content: "";
+        }
+
+        .letter-smile::before {
+            top: 2px;
+            left: 4px;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: currentColor;
+            box-shadow: 12px 0 0 currentColor;
+        }
+
+        .letter-smile::after {
+            top: 8px;
+            left: 5px;
+            width: 14px;
+            height: 7px;
+            border-bottom: 1.5px solid currentColor;
+            border-radius: 0 0 50% 50%;
+        }
+
+        .letter-close {
+            position: absolute;
+            z-index: 1;
+            top: 12px;
+            right: 14px;
+            width: 34px;
+            height: 34px;
+            border: 1px solid #e6edf7;
+            border-radius: 50%;
+            background: #171719;
+            box-shadow: 0 0 12px #ffffff77;
+            color: #fff;
+            font: inherit;
+            font-size: 1.25rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: background 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .letter-lines {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            flex: 1;
+            align-content: center;
+            gap: 16px;
+        }
+
+        .letter-sticker {
+            display: inline-block;
+            width: clamp(54px, 16vw, 72px);
+            aspect-ratio: 1;
+            margin-right: 10px;
+            border-radius: 50%;
+            object-fit: cover;
+            vertical-align: middle;
+            filter: drop-shadow(0 0 8px #dce1ed77);
+            pointer-events: none;
+        }
+
+        .letter-sticker:not([hidden]) {
+            animation: letterStickerReveal 0.9s cubic-bezier(0.2, 0.7, 0.25, 1) both;
+        }
+
+        .letter-sticker[hidden] {
+            display: none;
+        }
+
+        .letter-line {
+            margin: 0;
+            color: #e8fcff;
+            font-size: clamp(1.15rem, 4vw, 1.45rem);
+            line-height: 1.5;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.75s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .letter-line.shown {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .letter-line.is-revealing {
+            animation: letterLineRevisit 0.9s cubic-bezier(0.22, 0.68, 0.25, 1) both;
+        }
+
+        .letter-character {
+            display: inline-block;
+            opacity: 0;
+        }
+
+        .letter-line.is-writing .letter-character {
+            animation:
+                letterCharacterIn 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) var(--character-delay) both,
+                letterCharacterFloat 2.4s ease-in-out var(--character-float-delay) infinite;
+        }
+
+        .letter-line.shown:not(.is-writing) .letter-character {
+            animation: letterCharacterFloat 2.4s ease-in-out var(--character-float-delay) infinite;
+            opacity: 1;
+        }
+
+        .letter-next {
+            position: relative;
+            z-index: 1;
+            align-self: center;
+            min-width: 116px;
+            margin-top: 20px;
+            padding: 10px 20px;
+            border: 1px solid #e6edf7;
+            border-radius: 999px;
+            background: #171719;
+            box-shadow: 0 0 12px #ffffff77;
+            color: #fff;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            animation: letterNextIn 1.4s cubic-bezier(0.2, 0.7, 0.25, 1) both;
+            transition: background 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .letter-next:hover,
+        .letter-close:hover {
+            background: #303034;
+            box-shadow: 0 0 18px #ffffffaa;
+        }
+
+        .easter-egg-button {
+            position: relative;
+            z-index: 3;
+            align-self: center;
+            min-height: 40px;
+            margin-top: 10px;
+            padding: 8px 18px;
+            border: 2px solid #fff;
+            border-radius: 999px;
+            background: #121214;
+            box-shadow: 0 0 12px #ffffff77, 0 0 20px #ff526055;
+            color: #fff;
+            font: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            animation: letterNextIn 0.75s cubic-bezier(0.2, 0.7, 0.25, 1) both;
+            transition: background 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .easter-egg-button:hover,
+        .easter-egg-button:focus-visible {
+            background: #252529;
+            box-shadow: 0 0 14px #fff, 0 0 26px #ff5260aa;
+        }
+
+        .easter-egg-message,
+        .easter-egg-submessage {
+            position: absolute;
+            z-index: 9;
+            left: 50%;
+            padding: 10px 20px;
+            border: 1px solid #fff;
+            border-radius: 999px;
+            background: #101012ee;
+            box-shadow: 0 0 12px #ffffff77, 0 0 22px #ff526066;
+            color: #fff;
+            font-size: clamp(1.1rem, 4vw, 1.35rem);
+            font-weight: 700;
+            opacity: 0;
+            text-align: center;
+            text-shadow: 0 0 8px #fff8;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            pointer-events: none;
+        }
+
+        .easter-egg-message {
+            top: -54px;
+            white-space: nowrap;
+            transform: translate(-50%, 8px);
+        }
+
+        .easter-egg-submessage {
+            top: calc(100% + 12px);
+            width: min(92vw, 440px);
+            margin: 0;
+            border-radius: 14px;
+            font-size: clamp(0.95rem, 3.5vw, 1.1rem);
+            line-height: 1.45;
+            transform: translate(-50%, 8px);
+        }
+
+        .easter-egg-message.is-visible,
+        .easter-egg-submessage.is-visible {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        .easter-egg-message[hidden],
+        .easter-egg-submessage[hidden] {
+            display: none;
+        }
+
+        .love-particle-field {
+            position: fixed;
+            z-index: 7;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .love-text-particle {
+            position: absolute;
+            color: #fff;
+            font-size: var(--size);
+            font-weight: 700;
+            line-height: 1.1;
+            opacity: 0;
+            max-width: calc(100vw - 24px);
+            text-align: center;
+            text-shadow: 0 0 2px #fff, 0 0 8px #fff, 0 0 18px #ff5260cc;
+            -webkit-text-stroke: 0.2px #fff;
+            white-space: normal;
+            animation: loveTextFloat 10s ease-out forwards;
+        }
+
+        .choice-panel:not([hidden]) {
+            animation: choiceReveal 0.7s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+        }
+
+        .playback-status {
+            margin: -12px 0 14px;
+            color: #ffd1d8;
+            font-size: 0.85rem;
+        }
+
+        .password-gate {
+            position: fixed;
+            z-index: 10;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background: #fff;
+            color: #242424;
+            color-scheme: light;
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .password-gate.is-leaving {
+            opacity: 0;
+            transform: translateY(-12px);
+            pointer-events: none;
+        }
+
+        .password-gate[hidden] {
+            display: none;
+        }
+
+        body.experience-entering main,
+        body.experience-entering .envelope-stage {
+            animation: experienceReveal 0.75s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+        }
+
+        @keyframes experienceReveal {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes waitingCardIn {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes envelopeFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        @keyframes welcomeMessageReveal {
+            from {
+                opacity: 0;
+                filter: blur(8px);
+                transform: translate(-50%, 12px);
+            }
+            to {
+                opacity: 1;
+                filter: blur(0);
+                transform: translate(-50%, 0);
+            }
+        }
+
+        @keyframes welcomeCharacterReveal {
+            from {
+                opacity: 0;
+                filter: blur(4px);
+                transform: translateY(0.45em);
+            }
+            to {
+                opacity: 1;
+                filter: blur(0);
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes letterCardReveal {
+            from {
+                opacity: 0;
+                filter: blur(6px);
+                transform: translate(-50%, -44%) scale(0.8);
+            }
+            70% {
+                filter: blur(0);
+            }
+            to {
+                opacity: 1;
+                filter: blur(0);
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        @keyframes letterNextIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px) scale(0.94);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes letterLineRevisit {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes letterStickerReveal {
+            from {
+                opacity: 0;
+                filter: drop-shadow(0 0 8px #dce1ed77) blur(4px);
+                transform: scale(0.75);
+            }
+            to {
+                opacity: 1;
+                filter: drop-shadow(0 0 8px #dce1ed77) blur(0);
+                transform: scale(1);
+            }
+        }
+
+        @keyframes letterCharacterIn {
+            from {
+                opacity: 0;
+                filter: blur(4px);
+                text-shadow: 0 0 8px #39e5ffcc;
+            }
+            to {
+                opacity: 1;
+                filter: blur(0);
+                text-shadow: none;
+            }
+        }
+
+        @keyframes letterCardFloat {
+            0%, 100% {
+                transform: translate(-50%, -50%) rotate(-0.15deg);
+            }
+            50% {
+                transform: translate(-50%, calc(-50% - 7px)) rotate(0.15deg);
+            }
+        }
+
+        @keyframes letterCharacterFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-3px);
+            }
+        }
+
+        @keyframes envelopeOpenFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .password-form {
+            display: grid;
+            gap: 12px;
+            width: min(100%, 320px);
+        }
+
+        .password-note {
+            margin: 0 0 4px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .password-form label {
+            font-size: 1rem;
+        }
+
+        .password-form input,
+        .password-form button {
+            min-height: 46px;
+            padding: 10px 12px;
+            border: 1px solid #d0d0d0;
+            border-radius: 6px;
+            font: inherit;
+        }
+
+        .password-form button {
+            border-color: #f3f4f6;
+            background: #222;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .password-error {
+            margin: 0;
+            color: #b42318;
+            font-size: 0.9rem;
+        }
+
+        .envelope {
+            position: relative;
+            display: block;
+            width: min(100%, 300px);
+            aspect-ratio: 0.72;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+            perspective: 1000px;
+            filter: drop-shadow(0 24px 36px #32030a99);
+            transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .envelope:not([hidden]) {
+            animation: envelopeReveal 0.8s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+        }
+
+        .envelope:hover {
+            transform: translateY(-5px);
+        }
+
+        .envelope:focus-visible {
+            outline: 3px solid #fff4f5;
+            outline-offset: 10px;
+            border-radius: 14px;
+        }
+
+        .envelope-motion {
+            position: absolute;
+            inset: 0;
+            display: block;
+            animation: envelopeFloat 2.8s ease-in-out infinite;
+            transition: filter 0.3s ease;
+        }
+
+        .envelope:hover .envelope-motion,
+        .envelope:active .envelope-motion,
+        .envelope:focus-visible .envelope-motion {
+            filter: drop-shadow(0 0 10px #fff4f5) drop-shadow(0 0 20px #ff5260);
+        }
+
+        .envelope-back,
+        .letter-sheet,
+        .envelope-front,
+        .envelope-flap,
+        .envelope-stamp {
+            position: absolute;
+        }
+
+        .envelope-back {
+            z-index: 1;
+            inset: 0;
+            border: 1px solid #8e6870;
+            border-radius: 14px;
+            background: linear-gradient(145deg, #fffefa, #e9e3dd);
+        }
+
+        .letter-sheet {
+            z-index: 2;
+            right: 9%;
+            bottom: 5%;
+            left: 9%;
+            height: 86%;
+            border: 1px solid #e6edf7;
+            border-radius: 8px;
+            background: linear-gradient(160deg, #080809 0%, #18181a 100%);
+            box-shadow: 0 2px 14px #00000066, inset 0 0 10px #ffffff12;
+            transform: translateY(0);
+            transition: transform 1.05s cubic-bezier(0.2, 0.85, 0.25, 1);
+        }
+
+        .envelope-front {
+            z-index: 3;
+            inset: 0;
+            border-radius: 14px;
+            background: linear-gradient(145deg, #fffdf9, #e9e3dd);
+            clip-path: polygon(0 0, 50% 43%, 100% 0, 100% 100%, 0 100%);
+        }
+
+        .envelope-cover-title,
+        .envelope-cover-byline {
+            position: absolute;
+            color: #651226;
+            text-shadow: 0 1px 0 #fff;
+        }
+
+        .envelope-cover-title {
+            top: 54%;
+            right: 0;
+            left: 0;
+            font-size: clamp(1rem, 4vw, 1.25rem);
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .envelope-cover-byline {
+            top: 66%;
+            right: 0;
+            left: 0;
+            color: #8e3348;
+            font-size: 0.85rem;
+            font-style: italic;
+            text-align: center;
+        }
+
+        .envelope-flap {
+            z-index: 4;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 43%;
+            border-radius: 12px 12px 0 0;
+            background: linear-gradient(180deg, #fffefa, #f1ebe5);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: 50% 0;
+            backface-visibility: hidden;
+            transition: transform 1.05s cubic-bezier(0.2, 0.85, 0.25, 1), z-index 0s 0.525s;
+        }
+
+        .envelope-stamp {
+            z-index: 5;
+            top: 7%;
+            right: 7%;
+            width: 19%;
+            aspect-ratio: 0.78;
+            border: 1px dashed #9e4b60;
+            background: linear-gradient(145deg, #fff9f7, #f3dfe1);
+            box-shadow: 0 2px 6px #54202a22;
+            transition: opacity 0.4s ease, transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .envelope-stamp::before {
+            content: "";
+            position: absolute;
+            top: 17%;
+            left: 30%;
+            width: 40%;
+            aspect-ratio: 1;
+            border: 1px solid #9e4b60;
+            border-radius: 50%;
+            background: radial-gradient(circle, #f4cbd0 0 24%, transparent 27%);
+        }
+
+        .envelope-stamp::after {
+            content: "";
+            position: absolute;
+            right: 12%;
+            bottom: 16%;
+            left: 12%;
+            height: 24%;
+            background: repeating-linear-gradient(
+                to bottom,
+                #9e4b60 0 1px,
+                transparent 1px 5px
+            );
+            opacity: 0.75;
+        }
+
+        .envelope-seal {
+            position: absolute;
+            z-index: 6;
+            top: 43%;
+            left: 50%;
+            width: 48px;
+            aspect-ratio: 1;
+            border: 2px solid #ffdce1;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #ff8a9b, #b80f2d 68%);
+            box-shadow: 0 4px 12px #56051266, inset 0 1px 3px #ffd4d966;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.45s ease, transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .envelope-seal::after {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border: 1px solid #fff;
+            border-radius: 50%;
+        }
+
+        .envelope.open .envelope-flap {
+            z-index: 1;
+            transform: rotateX(180deg);
+        }
+
+        .envelope.open .envelope-motion {
+            animation: envelopeOpenFloat 4.2s ease-in-out infinite;
+        }
+
+        .envelope.open .letter-sheet {
+            transform: translateY(-24%) scale(1.01);
+        }
+
+        .envelope.open .envelope-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.6);
+        }
+
+        .envelope.open .envelope-stamp {
+            opacity: 0;
+            transform: translateY(-8px);
+        }
+
+        @keyframes choiceReveal {
+            from {
+                opacity: 0;
+                transform: translateY(18px) scale(0.97);
+                filter: blur(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes envelopeReveal {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.94);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .song-heading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+            margin-bottom: 8px;
+        }
+
+        .song-heading-note {
+            margin: 0;
+            color: #b7bbc3;
+            font-size: clamp(0.82rem, 1.5vw, 1rem);
+            font-weight: 600;
+            text-align: center;
+            text-shadow: 0 0 10px #dce1ed44;
+        }
+
+        .player {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 24px 0;
+        }
+
+        #playButton {
+            min-width: 100px;
+            padding: 12px 18px;
+            border: 0;
+            border-radius: 999px;
+            background: #e53946;
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #playButton:hover {
+            background: #ff5260;
+        }
+
+        #seekBar {
+            flex: 1;
+            accent-color: #ef4653;
+            cursor: pointer;
+        }
+
+        #seekBar:disabled {
+            cursor: not-allowed;
+            opacity: 0.45;
+        }
+
+        #timeDisplay {
+            min-width: 84px;
+            color: #c4cede;
+            font-size: 0.85rem;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        h2 {
+            margin: 0 0 12px;
+            font-size: 1.1rem;
+        }
+
+        .lyrics-window {
+            position: relative;
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: stretch;
+            gap: 8px;
+            overflow-y: auto;
+            padding: 14px;
+            border: 1px solid #c46d80;
+            border-radius: 12px;
+            background: radial-gradient(ellipse at center, #33202c 0%, #171a29 58%, #111a2a 100%);
+            box-shadow: inset 0 0 28px #e5394612, 0 0 22px #e5394620;
+            scroll-behavior: smooth;
+            overscroll-behavior: contain;
+            scrollbar-gutter: stable;
+            scrollbar-width: thin;
+            scrollbar-color: #9c475d #171a29;
+        }
+
+        .lyrics-window::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .lyrics-window::-webkit-scrollbar-track {
+            border-radius: 8px;
+            background: #171a29;
+        }
+
+        .lyrics-window::-webkit-scrollbar-thumb {
+            border: 2px solid #171a29;
+            border-radius: 8px;
+            background: #9c475d;
+        }
+
+        .lyrics-window::-webkit-scrollbar-thumb:hover {
+            background: #e85a70;
+        }
+
+        .lyric-line {
+            position: relative;
+            display: none;
+            width: 100%;
+            margin: 0;
+            padding: 14px 8px;
+            color: #8493aa;
+            font-size: 1.1rem;
+            line-height: 1.5;
+            text-align: center;
+            transition: color 0.2s, transform 0.2s;
+        }
+
+        .lyric-line.visible {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.3em 0.45em;
+            font-size: 0.98rem;
+            transform: scale(0.98);
+        }
+
+        .lyric-line.past .lyric-word {
+            opacity: 0.42;
+            color: #aab8cc;
+            text-shadow: none;
+            transform: none;
+            animation: none;
+        }
+
+        .lyric-line.active {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            color: #ff6873;
+            font-weight: bold;
+            font-size: 1.2rem;
+            opacity: 1;
+            text-shadow: 0 0 18px #ff526055;
+            animation: lyricLineIn 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+
+        .lyric-word {
+            position: relative;
+            z-index: 1;
+            display: inline-block;
+            opacity: 0.62;
+            transition: opacity 0.3s ease, color 0.3s ease, text-shadow 0.3s ease, transform 0.3s ease;
+        }
+
+        .lyric-glow-indicator {
+            position: absolute;
+            z-index: 0;
+            top: 0;
+            left: 0;
+            border-radius: 50%;
+            background: radial-gradient(ellipse, #ff526077 0%, #ff526033 55%, transparent 100%);
+            filter: blur(7px);
+            opacity: 0;
+            pointer-events: none;
+            transform: translate3d(0, 0, 0);
+            transition:
+                transform 0.38s cubic-bezier(0.2, 0.8, 0.25, 1),
+                width 0.32s ease,
+                height 0.32s ease,
+                opacity 0.2s ease;
+        }
+
+        .lyric-glow-indicator.is-visible {
+            opacity: 1;
+        }
+
+        .lyric-word.current {
+            opacity: 1;
+            color: #fff;
+            transform: scale(1.08);
+            text-shadow: 0 0 8px #fff, 0 0 18px #ff5260, 0 0 32px #e53946;
+        }
+
+        .lyric-word.singing {
+            animation: wordGlow 1.5s ease-in-out infinite alternate;
+        }
+
+        .lyric-character {
+            display: inline-block;
+        }
+
+        .lyric-word.singing .lyric-character {
+            animation: lyricCharacterSing 0.55s ease-in-out infinite alternate;
+            animation-delay: calc(var(--character-index) * -45ms);
+        }
+
+        @keyframes lyricLineIn {
+            from {
+                opacity: 0;
+                filter: blur(10px);
+                transform: translateY(14px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                filter: blur(0);
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes wordGlow {
+            from {
+                text-shadow: 0 0 6px #fff, 0 0 12px #ff5260, 0 0 20px #e53946;
+            }
+            to {
+                text-shadow: 0 0 10px #fff, 0 0 22px #ff5260, 0 0 38px #e53946;
+            }
+        }
+
+        @keyframes lyricCharacterSing {
+            from {
+                transform: translateY(0);
+            }
+            to {
+                transform: translateY(-4px);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .lyric-line.active,
+            .lyric-word.singing,
+            .lyric-word.singing .lyric-character {
+                animation: none;
+            }
+
+            .lyric-glow-indicator {
+                display: none;
+            }
+
+            .lyric-word {
+                transition: none;
+            }
+        }
+
+        @media (max-width: 420px) {
+            main {
+                padding: 16px;
+            }
+
+            .player {
+                flex-wrap: wrap;
+                gap: 10px;
+                margin: 18px 0;
+            }
+
+            #seekBar {
+                order: 1;
+                flex-basis: 100%;
+            }
+
+            .song-heading {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            #playButton {
+                min-width: 84px;
+                padding: 10px 14px;
+            }
+
+            #timeDisplay {
+                min-width: 3.5em;
+            }
+
+            .lyric-line.active {
+                font-size: 1.05rem;
+            }
+        }
+
+        @media (max-width: 850px) {
+            body {
+                grid-template-columns: minmax(0, 1fr);
+                justify-items: center;
+                align-content: start;
+                gap: 16px;
+                min-height: 100vh;
+                min-height: 100dvh;
+                padding: 12px;
+            }
+
+            main {
+                width: min(100%, 560px);
+                height: min(60vh, 620px);
+                height: min(60dvh, 620px);
+                min-height: min(360px, calc(100dvh - 24px));
+                max-height: 620px;
+            }
+
+            .envelope-stage {
+                width: min(100%, 560px);
+                height: auto;
+                min-height: 460px;
+                padding: 20px;
+            }
+
+            .envelope {
+                width: min(100%, 300px);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .particle {
+                animation-duration: 20s;
+            }
+
+            .song-border-meteor {
+                animation: none;
+                opacity: 0;
+            }
+
+            .choice-panel:not([hidden]),
+            .envelope:not([hidden]),
+            .waiting-card,
+            .letter-content.is-opening,
+            .letter-content.is-floating,
+            .letter-line.is-revealing,
+            .envelope-motion,
+            .letter-sticker:not([hidden]),
+            .letter-next,
+            .easter-egg-button,
+            body.experience-entering main,
+            body.experience-entering .envelope-stage {
+                animation: none;
+            }
+
+            .love-text-particle {
+                animation: loveTextFade 10s ease-out forwards;
+                opacity: var(--opacity);
+            }
+
+            .password-gate,
+            .choice-panel.is-exiting,
+            .choice-button,
+            .welcome-message.is-leaving,
+            .letter-line,
+            .letter-line.is-writing .letter-character,
+            .letter-line.shown:not(.is-writing) .letter-character,
+            .waiting-progress span,
+            .easter-egg-message,
+            .easter-egg-submessage {
+                transition: none;
+            }
+
+            .welcome-message.is-visible {
+                animation: none;
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+
+            .welcome-character {
+                animation: none;
+                opacity: 1;
+            }
+
+            .letter-line.is-writing .letter-character {
+                animation: none;
+                opacity: 1;
+            }
+
+            .envelope,
+            .choice-button,
+            .letter-close,
+            .letter-next,
+            .envelope-flap,
+            .letter-sheet,
+            .envelope-stamp,
+            .envelope-seal {
+                transition-duration: 0.01ms;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="password-gate" id="passwordGate">
+        <form class="password-form" id="passwordForm">
+            <p class="password-note">Gabut jir 🪨</p>
+            <label for="passwordInput">Masukkan password</label>
+            <input id="passwordInput" type="password" autocomplete="off" required>
+            <button type="submit">Masuk</button>
+            <p class="password-error" id="passwordError" role="status" hidden>Password salah. Coba lagi.</p>
+        </form>
+    </div>
+    <div class="particle-field" id="particleField" aria-hidden="true"></div>
+    <div class="love-particle-field" id="loveParticleField" aria-hidden="true"></div>
+    <main>
+        <div class="song-border-particle-field" id="songBorderParticleField" aria-hidden="true"></div>
+        <div class="song-heading">
+            <p class="song-heading-note">Daripada garing mending pake lagu 🤭</p>
+            <p class="song-heading-note">Mungkin ini lagu kesukaaan anda,,</p>
+        </div>
+
+        <audio id="audio" preload="auto">
+            <source src="audio/Bintang%20di%20surga.mp3" type="audio/mpeg">
+            Browser Anda tidak mendukung pemutar audio.
+        </audio>
+
+        <div class="player">
+            <button id="playButton" type="button" aria-label="Putar audio">Putar</button>
+            <input id="seekBar" type="range" min="0" max="0" value="0" aria-label="Posisi audio" disabled>
+            <span id="timeDisplay">0:00</span>
+        </div>
+        <p class="playback-status" id="playbackStatus" aria-live="polite" hidden></p>
+
+        <h2>Lirik</h2>
+        <div class="lyrics-window" id="lyricsWindow" aria-live="polite">
+            <p class="lyric-line lyric-label" data-time="0">♪ Intro ♪</p>
+            <p class="lyric-line" data-time="45">Masih ku merasa angkuh, terbangkan anganku jauh</p>
+            <p class="lyric-line" data-time="51">Langit 'kan menangkapku walau 'kan terjatuh</p>
+            <p class="lyric-line" data-time="57.5">Dan bila semua tercipta hanya untukku merasakan</p>
+            <p class="lyric-line" data-time="64" data-end="70">Semua yang tercipta, hampa hidup terasa</p>
+            <p class="lyric-line lyric-label" data-time="72">......</p>
+            <p class="lyric-line" data-time="83">Lelah tatapku mencari hati untukku membagi</p>
+            <p class="lyric-line" data-time="89">Menemani langkahku, namun tak berarti</p>
+            <p class="lyric-line" data-time="96">Dan bila semua tercipta tanpa harus ku merasakan</p>
+            <p class="lyric-line" data-time="102.5" data-end="108.5">Cinta yang tersisa, hampa hidup terasa</p>
+            <p class="lyric-line lyric-label" data-time="110">......</p>
+            <p class="lyric-line" data-time="113">Bagai bintang di surga dan seluruh warna</p>
+            <p class="lyric-line" data-time="119">Dan kasih yang setia dan cahaya nyata</p>
+            <p class="lyric-line" data-time="126">Oh bintang di surga berikan cerita</p>
+            <p class="lyric-line" data-time="132" data-end="138">Dan kasih yang setia dan cahaya nyata</p>
+            <p class="lyric-line lyric-label" data-time="141">......</p>
+            <p class="lyric-line" data-time="156.5">Lelah tatapku mencari hati untukku membagi</p>
+            <p class="lyric-line" data-time="163">Menemani langkahku namun tak berarti</p>
+            <p class="lyric-line" data-time="169">Dan bila semua tercipta tanpa harus ku merasakan</p>
+            <p class="lyric-line" data-time="176" data-end="180.5">Semua yang tercipta, hampa hidup terasa</p>
+            <p class="lyric-line lyric-label" data-time="182">......</p>
+            <p class="lyric-line" data-time="183">Bagai bintang di surga dan seluruh warna</p>
+            <p class="lyric-line" data-time="190">Dan kasih yang setia dan cahaya nyata</p>
+            <p class="lyric-line" data-time="196">Oh bintang di surga berikan cerita</p>
+            <p class="lyric-line" data-time="202.5" data-end="208.5">Dan kasih yang setia dan cahaya nyata</p>
+            <p class="lyric-line lyric-label" data-time="211.5">......</p>
+            <p class="lyric-line" data-time="235">Bintang di surga</p>
+            <p class="lyric-line lyric-label" data-time="240">......</p>
+        </div>
+    </main>
+
+    <section class="envelope-stage" aria-label="Surat">
+        <div class="stage-particle-field" id="stageParticleField" aria-hidden="true"></div>
+        <p class="welcome-message" id="welcomeMessage" role="status" aria-live="polite" hidden>WELCOME TO KEGABUTAN SAYA</p>
+        <div class="waiting-card" id="waitingCard" hidden>
+            <p class="waiting-title">Menuju surat</p>
+            <div class="waiting-progress" id="letterProgressBar" role="progressbar" aria-label="Progres menuju surat" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span id="letterProgressFill"></span>
+            </div>
+        </div>
+        <div class="choice-panel" id="choicePanel" hidden>
+            <button class="choice-button" id="listenChoice" type="button" data-choice="listen" aria-pressed="false">
+                Dengarkan lagu sampai ada surat
+            </button>
+            <p class="choice-wait-message" id="choiceWaitMessage" role="timer" aria-live="off" hidden>Waktu tunggu... 15 detik</p>
+        </div>
+        <button class="envelope" id="envelopeButton" type="button" aria-label="Buka surat" aria-expanded="false" hidden>
+            <span class="envelope-motion">
+                <span class="letter-sheet" aria-hidden="true"></span>
+                <span class="envelope-back" aria-hidden="true"></span>
+                <span class="envelope-front" aria-hidden="true">
+                    <span class="envelope-cover-title">Gabut</span>
+                    <span class="envelope-cover-byline">By Your BestFriend</span>
+                </span>
+                <span class="envelope-flap" aria-hidden="true"></span>
+                <span class="envelope-stamp" aria-hidden="true"></span>
+                <span class="envelope-seal" aria-hidden="true"></span>
+            </span>
+        </button>
+        <article class="letter-content" id="letterContent" aria-live="polite" tabindex="-1" hidden>
+            <span class="letter-smile" aria-hidden="true"></span>
+            <button class="letter-close" id="letterClose" type="button" aria-label="Tutup surat">×</button>
+            <p class="easter-egg-message" id="easterEggMessage" hidden>Udah gini doang 😮‍💨</p>
+            <p class="easter-egg-submessage" id="easterEggSubmessage" hidden>sisanya bebas mau keluar atau dengerin ampe abis 😮‍💨</p>
+            <img class="letter-sticker" id="letterSticker" src="gambar/Panda.gif" alt="Stiker bergerak kucing dan beruang" hidden>
+            <div class="letter-lines" id="letterLines"></div>
+            <button class="easter-egg-button" id="easterEggButton" type="button" hidden>KLIK KALO MAU!</button>
+            <button class="letter-next" id="letterNext" type="button" hidden>Geser →</button>
+        </article>
+    </section>
+
+    <script>
+        const audio = document.getElementById("audio");
+        const playButton = document.getElementById("playButton");
+        const seekBar = document.getElementById("seekBar");
+        const timeDisplay = document.getElementById("timeDisplay");
+        const envelopeButton = document.getElementById("envelopeButton");
+        const letterContent = document.getElementById("letterContent");
+        const letterClose = document.getElementById("letterClose");
+        const letterLines = document.getElementById("letterLines");
+        const letterSticker = document.getElementById("letterSticker");
+        const easterEggMessage = document.getElementById("easterEggMessage");
+        const easterEggButton = document.getElementById("easterEggButton");
+        const loveParticleField = document.getElementById("loveParticleField");
+        const letterNext = document.getElementById("letterNext");
+        const choicePanel = document.getElementById("choicePanel");
+        const choiceWaitMessage = document.getElementById("choiceWaitMessage");
+        const waitingCard = document.getElementById("waitingCard");
+        const letterProgressBar = document.getElementById("letterProgressBar");
+        const letterProgressFill = document.getElementById("letterProgressFill");
+        const listenChoice = document.getElementById("listenChoice");
+        const playbackStatus = document.getElementById("playbackStatus");
+        const passwordGate = document.getElementById("passwordGate");
+        const passwordForm = document.getElementById("passwordForm");
+        const passwordInput = document.getElementById("passwordInput");
+        const passwordError = document.getElementById("passwordError");
+        const welcomeMessage = document.getElementById("welcomeMessage");
+        const particleField = document.getElementById("particleField");
+        const stageParticleField = document.getElementById("stageParticleField");
+        const songBorderParticleField = document.getElementById("songBorderParticleField");
+        const lyricsWindow = document.getElementById("lyricsWindow");
+        const easterEggSubmessage = document.getElementById("easterEggSubmessage");
+        const lyricLines = Array.from(document.querySelectorAll(".lyric-line"));
+        const playbackStartTime = 32;
+        const envelopeRevealTime = 113;
+        const targetVolume = 0.8;
+        const letterCharacterDelay = 90;
+        const letterMessages = [
+            ["Besok yang semangat yah...", "Semoga dapat nilai terbaik 😊"],
+            ["Jangan lupa istirahat yh cantikku...", "Biar ga pusing 🥰"],
+            ["love you sayang, muahh", "😘"]
+        ];
+        const lettersRead = letterMessages.map(() => false);
+        const lyricWords = lyricLines.map((line) => {
+            const words = line.textContent.trim().split(/\s+/).map((word) => {
+                const span = document.createElement("span");
+                span.className = "lyric-word";
+                Array.from(word).forEach((character, index) => {
+                    const characterSpan = document.createElement("span");
+                    characterSpan.className = "lyric-character";
+                    characterSpan.textContent = character;
+                    characterSpan.style.setProperty("--character-index", String(index));
+                    span.appendChild(characterSpan);
+                });
+                return span;
+            });
+            line.replaceChildren(...words);
+            return words;
+        });
+        const lyricGlowIndicator = document.createElement("span");
+        lyricGlowIndicator.className = "lyric-glow-indicator";
+        lyricGlowIndicator.setAttribute("aria-hidden", "true");
+        lyricsWindow.appendChild(lyricGlowIndicator);
+        const lyricWordWeights = lyricWords.map((words) => words.map((word, index) => {
+            const text = word.textContent.toLowerCase();
+            const vowelGroups = text.match(/[aiueo]+/g);
+            let weight = vowelGroups ? vowelGroups.length : 1;
+            if (/[,;:]$/.test(text)) {
+                weight += 1.25;
+            } else if (/[.!?]$/.test(text)) {
+                weight += 1.75;
+            }
+            if (index === words.length - 1) {
+                weight += 1;
+            }
+            return weight;
+        }));
+        let activeLyricIndex = -1;
+        let lastGlowingWord = null;
+        let autoplayAttempted = false;
+        let playbackPositioned = false;
+        let accessGranted = false;
+        let choiceMade = false;
+        let choiceTimeoutId = 0;
+        let choiceCountdownIntervalId = 0;
+        let easterEggUsed = false;
+        let waitForLetter = false;
+        let letterShown = false;
+        let currentLetterIndex = -1;
+        let letterRevealTimers = [];
+        let swipeStartX = null;
+        let swipeStartY = null;
+        let volumeFadeFrameId = 0;
+
+        audio.volume = 0.02;
+        audio.muted = true;
+
+        window.addEventListener("beforeunload", (event) => {
+            if (!accessGranted) {
+                return;
+            }
+
+            event.preventDefault();
+            event.returnValue = "";
+        });
+
+        function createParticle(initial = false, container = particleField) {
+            const particle = document.createElement("span");
+            const duration = 6 + Math.random() * 7;
+            particle.className = "particle";
+            particle.style.left = `${Math.random() * 100}%`;
+            particle.style.setProperty("--size", `${2 + Math.random() * 5}px`);
+            particle.style.setProperty("--duration", `${duration}s`);
+            particle.style.setProperty("--drift", `${(Math.random() - 0.5) * 150}px`);
+            particle.style.setProperty("--opacity", `${0.3 + Math.random() * 0.6}`);
+            if (initial) {
+                particle.style.animationDelay = `-${Math.random() * duration}s`;
+            }
+            particle.addEventListener("animationend", () => particle.remove(), { once: true });
+            container.appendChild(particle);
+        }
+
+        for (let index = 0; index < 18; index += 1) {
+            createParticle(true);
+        }
+        for (let index = 0; index < 10; index += 1) {
+            createParticle(true, stageParticleField);
+        }
+        const songBorderMeteorCount = 4;
+        for (let index = 0; index < songBorderMeteorCount; index += 1) {
+            const meteor = document.createElement("span");
+            meteor.className = "song-border-meteor";
+            meteor.style.animationDelay = `${-(index * 10 / songBorderMeteorCount)}s`;
+            songBorderParticleField.appendChild(meteor);
+        }
+        window.setInterval(createParticle, 320);
+        window.setInterval(() => createParticle(false, stageParticleField), 700);
+
+        function revealEnvelope(openNow) {
+            letterShown = true;
+            envelopeButton.hidden = false;
+            if (openNow) {
+                envelopeButton.classList.add("open");
+            }
+            const isOpen = envelopeButton.classList.contains("open");
+            envelopeButton.setAttribute("aria-expanded", String(isOpen));
+            envelopeButton.setAttribute("aria-label", isOpen ? "Tutup surat" : "Buka surat");
+        }
+
+        function fadeInVolume() {
+            if (volumeFadeFrameId) {
+                cancelAnimationFrame(volumeFadeFrameId);
+            }
+            const startingVolume = audio.volume;
+            const startTime = performance.now();
+
+            function updateVolume(now) {
+                if (audio.paused) {
+                    volumeFadeFrameId = 0;
+                    return;
+                }
+
+                const progress = Math.min((now - startTime) / 5000, 1);
+                audio.volume = startingVolume + (targetVolume - startingVolume) * progress;
+                if (progress < 1) {
+                    volumeFadeFrameId = requestAnimationFrame(updateVolume);
+                } else {
+                    volumeFadeFrameId = 0;
+                }
+            }
+
+            volumeFadeFrameId = requestAnimationFrame(updateVolume);
+        }
+
+        function showPlaybackError(error, automatic) {
+            if (error && error.name === "NotAllowedError") {
+                playbackStatus.hidden = true;
+                return;
+            }
+            playbackStatus.textContent = "Audio gagal diputar. Periksa file MP3 di folder audio.";
+            playbackStatus.hidden = false;
+            console.error(automatic ? "Audio gagal diputar otomatis:" : "Audio gagal diputar:", error);
+        }
+
+        async function startAudioFromUserAction() {
+            if (!playbackPositioned && audio.readyState >= HTMLMediaElement.HAVE_METADATA) {
+                audio.currentTime = Math.min(playbackStartTime, audio.duration);
+                playbackPositioned = true;
+            }
+            autoplayAttempted = true;
+            audio.muted = false;
+
+            try {
+                await audio.play();
+                playbackStatus.hidden = true;
+                fadeInVolume();
+            } catch (error) {
+                showPlaybackError(error, false);
+            }
+        }
+
+        passwordForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            if (passwordInput.value !== "HAI") {
+                passwordError.hidden = false;
+                passwordInput.select();
+                return;
+            }
+
+            accessGranted = true;
+            const welcomeText = welcomeMessage.textContent.trim();
+            let characterIndex = 0;
+            welcomeMessage.replaceChildren(...welcomeText.split(" ").map((word) => {
+                const wordElement = document.createElement("span");
+                wordElement.className = "welcome-word";
+                Array.from(word).forEach((character) => {
+                    const characterElement = document.createElement("span");
+                    characterElement.className = "welcome-character";
+                    characterElement.textContent = character;
+                    characterElement.style.setProperty("--character-delay", `${characterIndex * 0.075}s`);
+                    characterIndex += 1;
+                    wordElement.appendChild(characterElement);
+                });
+                return wordElement;
+            }));
+            welcomeMessage.hidden = false;
+            welcomeMessage.classList.add("is-visible");
+            window.setTimeout(() => {
+                welcomeMessage.classList.remove("is-visible");
+                welcomeMessage.classList.add("is-leaving");
+                window.setTimeout(() => {
+                    welcomeMessage.hidden = true;
+                    welcomeMessage.classList.remove("is-leaving");
+                }, 600);
+            }, 9400);
+            document.body.classList.add("experience-entering");
+            passwordGate.classList.add("is-leaving");
+            startAudioFromUserAction();
+            window.setTimeout(() => {
+                passwordGate.hidden = true;
+                document.body.classList.remove("experience-entering");
+            }, 800);
+            window.setTimeout(() => {
+                if (!choiceMade) {
+                    choicePanel.hidden = false;
+                    let remainingSeconds = 15;
+                    choiceWaitMessage.textContent = `Waktu tunggu... ${remainingSeconds} detik`;
+                    choiceWaitMessage.hidden = false;
+                    choiceCountdownIntervalId = window.setInterval(() => {
+                        remainingSeconds = Math.max(0, remainingSeconds - 1);
+                        choiceWaitMessage.textContent = `Waktu tunggu... ${remainingSeconds} detik`;
+                    }, 1000);
+                    choiceTimeoutId = window.setTimeout(() => {
+                        if (!choiceMade) {
+                            chooseListenMode();
+                        }
+                    }, 15000);
+                }
+            }, 4000);
+        });
+
+        function finishChoiceSelection(selectedChoice, afterExit) {
+            hideWelcomeMessage();
+            selectedChoice.disabled = true;
+            selectedChoice.setAttribute("aria-pressed", "true");
+            selectedChoice.classList.add("selected");
+
+            window.setTimeout(() => {
+                choicePanel.classList.add("is-exiting");
+                window.setTimeout(() => {
+                    choicePanel.hidden = true;
+                    choicePanel.classList.remove("is-exiting");
+                    if (afterExit) {
+                        afterExit();
+                    }
+                }, 300);
+            }, 350);
+        }
+
+        function hideWelcomeMessage() {
+            if (welcomeMessage.hidden || welcomeMessage.classList.contains("is-leaving")) {
+                return;
+            }
+
+            welcomeMessage.classList.remove("is-visible");
+            welcomeMessage.classList.add("is-leaving");
+            window.setTimeout(() => {
+                welcomeMessage.hidden = true;
+                welcomeMessage.classList.remove("is-leaving");
+            }, 600);
+        }
+
+        function clearChoiceTimeout() {
+            window.clearTimeout(choiceTimeoutId);
+            choiceTimeoutId = 0;
+            window.clearInterval(choiceCountdownIntervalId);
+            choiceCountdownIntervalId = 0;
+            choiceWaitMessage.hidden = true;
+        }
+
+        function chooseListenMode() {
+            clearChoiceTimeout();
+            choiceMade = true;
+            waitForLetter = true;
+            startAudioFromUserAction();
+            if (audio.currentTime >= envelopeRevealTime) {
+                seekBar.disabled = false;
+                revealEnvelope(false);
+                finishChoiceSelection(listenChoice);
+            } else {
+                seekBar.disabled = true;
+                finishChoiceSelection(listenChoice, () => {
+                    waitingCard.hidden = false;
+                    updateLetterProgress();
+                });
+            }
+        }
+
+        listenChoice.addEventListener("click", chooseListenMode);
+
+        function clearLetterRevealTimers() {
+            letterRevealTimers.forEach((timerId) => window.clearTimeout(timerId));
+            letterRevealTimers = [];
+        }
+
+        function showLetter(index, animateChange = false) {
+            clearLetterRevealTimers();
+            if (document.activeElement === letterNext || document.activeElement === easterEggButton) {
+                letterContent.focus({ preventScroll: true });
+            }
+            if (animateChange) {
+                letterContent.classList.remove("is-opening", "is-floating");
+                window.requestAnimationFrame(() => {
+                    letterContent.classList.add("is-opening");
+                });
+                const animationFinishTimer = window.setTimeout(() => {
+                    letterContent.classList.remove("is-opening");
+                    letterContent.classList.add("is-floating");
+                }, 1500);
+                letterRevealTimers.push(animationFinishTimer);
+            }
+            currentLetterIndex = index;
+            letterSticker.hidden = true;
+            letterLines.replaceChildren();
+            letterNext.hidden = true;
+            easterEggButton.hidden = true;
+            letterNext.textContent = "Geser →";
+
+            if (lettersRead[index]) {
+                letterMessages[index].forEach((text) => {
+                    const line = document.createElement("p");
+                    line.className = "letter-line shown is-revealing";
+                    let characterIndex = 0;
+                    Array.from(text).forEach((character) => {
+                        if (character === " ") {
+                            line.appendChild(document.createTextNode(character));
+                            return;
+                        }
+                        const characterSpan = document.createElement("span");
+                        characterSpan.className = "letter-character";
+                        characterSpan.textContent = character;
+                        characterSpan.style.setProperty("--character-float-delay", `${characterIndex * 45}ms`);
+                        characterIndex += 1;
+                        line.appendChild(characterSpan);
+                    });
+                    if (index === 2 && text === "😘") {
+                        letterSticker.hidden = false;
+                        line.prepend(letterSticker);
+                    }
+                    letterLines.appendChild(line);
+                });
+                letterNext.hidden = false;
+                easterEggButton.hidden = !lettersRead.every(Boolean) || easterEggUsed;
+                return;
+            }
+
+            let lineStartDelay = 120;
+
+            letterMessages[index].forEach((text) => {
+                const line = document.createElement("p");
+                line.className = "letter-line";
+                line.setAttribute("aria-hidden", "true");
+                let characterIndex = 0;
+                Array.from(text).forEach((character) => {
+                    if (character === " ") {
+                        line.appendChild(document.createTextNode(character));
+                        return;
+                    }
+
+                    const characterSpan = document.createElement("span");
+                    characterSpan.className = "letter-character";
+                    characterSpan.textContent = character;
+                    characterSpan.style.setProperty("--character-delay", `${characterIndex * letterCharacterDelay}ms`);
+                    characterSpan.style.setProperty("--character-float-delay", `${characterIndex * 45}ms`);
+                    characterIndex += 1;
+                    line.appendChild(characterSpan);
+                });
+                if (index === 2 && text === "😘") {
+                    line.prepend(letterSticker);
+                }
+                letterLines.appendChild(line);
+
+                const lineTimer = window.setTimeout(() => {
+                    if (index === 2 && text === "😘") {
+                        letterSticker.hidden = false;
+                    }
+                    line.classList.add("shown", "is-writing");
+                    line.removeAttribute("aria-hidden");
+                }, lineStartDelay);
+                letterRevealTimers.push(lineTimer);
+                lineStartDelay += characterIndex * letterCharacterDelay + 420;
+            });
+
+            const nextButtonTimer = window.setTimeout(() => {
+                lettersRead[index] = true;
+                letterNext.hidden = false;
+                easterEggButton.hidden = !lettersRead.every(Boolean) || easterEggUsed;
+            }, lineStartDelay + 250);
+            letterRevealTimers.push(nextButtonTimer);
+        }
+
+        function createLoveParticles() {
+            const messages = ["Love you", "muah", "😘", "🥰", "💖", "Semangat buat besok sayang", "wkwk"];
+            for (let index = 0; index < 48; index += 1) {
+                const particle = document.createElement("span");
+                const message = messages[Math.floor(Math.random() * messages.length)];
+                const size = 1.5 * (0.75 + Math.random() * 0.35);
+                particle.className = "love-text-particle";
+                particle.textContent = message;
+                particle.style.left = `${12 + Math.random() * Math.max(0, window.innerWidth - 24 - message.length * size * 9)}px`;
+                particle.style.top = `${6 + Math.random() * 88}%`;
+                particle.style.setProperty("--size", `${size}rem`);
+                particle.style.setProperty("--opacity", `${0.26 + Math.random() * 0.22}`);
+                const direction = Math.random() * Math.PI * 2;
+                const distance = 50 + Math.random() * 170;
+                particle.style.setProperty("--drift-x", `${Math.cos(direction) * distance}px`);
+                particle.style.setProperty("--drift-y", `${Math.sin(direction) * distance}px`);
+                particle.style.setProperty("--rotation", `${(Math.random() - 0.5) * 30}deg`);
+                loveParticleField.appendChild(particle);
+                window.setTimeout(() => particle.remove(), 10000);
+            }
+        }
+
+        easterEggButton.addEventListener("click", () => {
+            easterEggUsed = true;
+            easterEggButton.hidden = true;
+            createLoveParticles();
+            window.setTimeout(() => {
+                if (letterContent.hidden) {
+                    return;
+                }
+                easterEggMessage.hidden = false;
+                easterEggSubmessage.hidden = false;
+                window.requestAnimationFrame(() => {
+                    easterEggMessage.classList.add("is-visible");
+                    easterEggSubmessage.classList.add("is-visible");
+                });
+            }, 4000);
+        });
+
+        function closeLetter() {
+            clearLetterRevealTimers();
+            envelopeButton.disabled = false;
+            envelopeButton.hidden = false;
+            envelopeButton.focus({ preventScroll: true });
+            letterContent.hidden = true;
+            letterContent.classList.remove("is-opening", "is-floating");
+            envelopeButton.classList.remove("open");
+            envelopeButton.setAttribute("aria-expanded", "false");
+            envelopeButton.setAttribute("aria-label", "Buka surat");
+        }
+
+        envelopeButton.addEventListener("click", () => {
+            letterShown = true;
+            envelopeButton.disabled = true;
+            envelopeButton.classList.add("open");
+            envelopeButton.setAttribute("aria-expanded", "true");
+            envelopeButton.setAttribute("aria-label", "Surat terbuka");
+            window.setTimeout(() => {
+                letterContent.hidden = false;
+                letterContent.focus({ preventScroll: true });
+                envelopeButton.hidden = true;
+                letterContent.classList.add("is-opening");
+                showLetter(currentLetterIndex >= 0 ? currentLetterIndex : 0);
+                window.setTimeout(() => {
+                    letterContent.classList.remove("is-opening");
+                    letterContent.classList.add("is-floating");
+                }, 1500);
+            }, 1050);
+        });
+
+        letterClose.addEventListener("click", closeLetter);
+        function navigateLetter(direction) {
+            const nextIndex = (currentLetterIndex + direction + letterMessages.length) % letterMessages.length;
+            showLetter(nextIndex, true);
+        }
+
+        letterNext.addEventListener("click", () => navigateLetter(1));
+        letterContent.addEventListener("pointerdown", (event) => {
+            if (event.target instanceof Element && event.target.closest("button")) {
+                swipeStartX = null;
+                swipeStartY = null;
+                return;
+            }
+            swipeStartX = event.clientX;
+            swipeStartY = event.clientY;
+            letterContent.setPointerCapture(event.pointerId);
+        });
+        letterContent.addEventListener("pointerup", (event) => {
+            if (swipeStartX === null || swipeStartY === null) {
+                return;
+            }
+            const swipeDistance = swipeStartX - event.clientX;
+            const verticalDistance = swipeStartY - event.clientY;
+            swipeStartX = null;
+            swipeStartY = null;
+            if (!letterNext.hidden && Math.abs(swipeDistance) > 55 && Math.abs(swipeDistance) > Math.abs(verticalDistance)) {
+                navigateLetter(swipeDistance > 0 ? 1 : -1);
+            }
+        });
+        letterContent.addEventListener("pointercancel", () => {
+            swipeStartX = null;
+            swipeStartY = null;
+        });
+
+        function formatTime(seconds) {
+            if (!Number.isFinite(seconds)) {
+                return "0:00";
+            }
+            const minutes = Math.floor(seconds / 60);
+            const remainingSeconds = Math.floor(seconds % 60).toString().padStart(2, "0");
+            return `${minutes}:${remainingSeconds}`;
+        }
+
+        function updateLetterProgress() {
+            const progress = Math.max(0, Math.min(1,
+                (audio.currentTime - playbackStartTime) / (envelopeRevealTime - playbackStartTime)
+            ));
+            const percentage = Math.round(progress * 100);
+            letterProgressFill.style.transform = `scaleX(${progress})`;
+            letterProgressBar.setAttribute("aria-valuenow", String(percentage));
+        }
+
+        function moveLyricGlowToWord(word) {
+            const wordBounds = word.getBoundingClientRect();
+            const windowBounds = lyricsWindow.getBoundingClientRect();
+            const left = wordBounds.left - windowBounds.left
+                + lyricsWindow.scrollLeft - lyricsWindow.clientLeft - 8;
+            const top = wordBounds.top - windowBounds.top
+                + lyricsWindow.scrollTop - lyricsWindow.clientTop - 5;
+
+            lyricGlowIndicator.style.width = `${wordBounds.width + 16}px`;
+            lyricGlowIndicator.style.height = `${wordBounds.height + 10}px`;
+            lyricGlowIndicator.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+            lyricGlowIndicator.classList.add("is-visible");
+            lastGlowingWord = word;
+        }
+
+        function updateLyrics() {
+            if (waitForLetter && !letterShown && audio.currentTime >= envelopeRevealTime) {
+                waitingCard.hidden = true;
+                seekBar.disabled = false;
+                revealEnvelope(false);
+            }
+
+            let nextIndex = -1;
+            lyricLines.forEach((line, index) => {
+                if (Number(line.dataset.time) <= audio.currentTime) {
+                    nextIndex = index;
+                }
+            });
+
+            if (nextIndex !== activeLyricIndex) {
+                lyricLines.forEach((line, index) => {
+                    line.classList.toggle("visible", index <= nextIndex);
+                    line.classList.toggle("past", index < nextIndex);
+                    line.classList.toggle("active", index === nextIndex);
+                    if (index !== nextIndex) {
+                        lyricWords[index].forEach((word) => word.classList.remove("current", "singing"));
+                    }
+                });
+                activeLyricIndex = nextIndex;
+
+                if (nextIndex >= 0) {
+                    const activeLine = lyricLines[nextIndex];
+                    const lineTop = activeLine.getBoundingClientRect().top
+                        - lyricsWindow.getBoundingClientRect().top
+                        + lyricsWindow.scrollTop;
+                    lyricsWindow.scrollTo({
+                        top: Math.max(0, lineTop - lyricsWindow.clientHeight * 0.55),
+                        behavior: "smooth"
+                    });
+                }
+            }
+
+            if (nextIndex < 0) {
+                lyricGlowIndicator.classList.remove("is-visible");
+                lastGlowingWord = null;
+                return;
+            }
+
+            const line = lyricLines[nextIndex];
+            const startTime = Number(line.dataset.time);
+            const nextCueTime = nextIndex + 1 < lyricLines.length
+                ? Number(lyricLines[nextIndex + 1].dataset.time)
+                : audio.duration;
+            const requestedEndTime = Number(line.dataset.end);
+            const vocalEndTime = Number.isFinite(requestedEndTime)
+                ? Math.min(requestedEndTime, nextCueTime)
+                : nextCueTime;
+            const lineDuration = Math.max(0, vocalEndTime - startTime);
+
+            const words = lyricWords[nextIndex];
+            const isLabel = line.classList.contains("lyric-label");
+            const wordProgressDuration = Math.max(0.01, lineDuration);
+            const elapsed = Math.max(0, audio.currentTime - startTime);
+            const weights = lyricWordWeights[nextIndex];
+            const totalWeight = weights.reduce((total, weight) => total + weight, 0);
+            const sungProgress = Math.min(0.999, elapsed / wordProgressDuration) * totalWeight;
+            let cumulativeWeight = 0;
+            const currentWordIndex = isLabel || audio.currentTime >= vocalEndTime
+                ? -1
+                : weights.findIndex((weight) => {
+                    cumulativeWeight += weight;
+                    return sungProgress < cumulativeWeight;
+                });
+
+            words.forEach((word, index) => {
+                const isCurrentWord = !isLabel && index === currentWordIndex;
+                word.classList.toggle("current", isCurrentWord);
+                word.classList.toggle("singing", isCurrentWord && !audio.paused && !audio.ended);
+            });
+
+            const singingWord = !audio.paused && !audio.ended && currentWordIndex >= 0
+                ? words[currentWordIndex]
+                : null;
+            if (singingWord) {
+                if (singingWord !== lastGlowingWord) {
+                    moveLyricGlowToWord(singingWord);
+                }
+            } else {
+                lyricGlowIndicator.classList.remove("is-visible");
+                lastGlowingWord = null;
+            }
+        }
+
+        let lyricFrameId = 0;
+
+        function renderLyricsFrame() {
+            updateLyrics();
+            if (!audio.paused && !audio.ended) {
+                lyricFrameId = requestAnimationFrame(renderLyricsFrame);
+            } else {
+                lyricFrameId = 0;
+            }
+        }
+
+        playButton.addEventListener("click", async () => {
+            if (audio.paused) {
+                await startAudioFromUserAction();
+            } else {
+                audio.pause();
+            }
+        });
+
+        audio.addEventListener("play", () => {
+            playButton.textContent = "Jeda";
+            playButton.setAttribute("aria-label", "Jeda audio");
+            if (!lyricFrameId) {
+                lyricFrameId = requestAnimationFrame(renderLyricsFrame);
+            }
+        });
+
+        audio.addEventListener("pause", () => {
+            playButton.textContent = "Putar";
+            playButton.setAttribute("aria-label", "Putar audio");
+            if (lyricFrameId) {
+                cancelAnimationFrame(lyricFrameId);
+                lyricFrameId = 0;
+            }
+            if (volumeFadeFrameId) {
+                cancelAnimationFrame(volumeFadeFrameId);
+                volumeFadeFrameId = 0;
+            }
+            updateLyrics();
+        });
+
+        audio.addEventListener("loadedmetadata", () => {
+            seekBar.max = audio.duration;
+            if (!playbackPositioned) {
+                audio.currentTime = Math.min(playbackStartTime, audio.duration);
+                playbackPositioned = true;
+            }
+            timeDisplay.textContent = formatTime(audio.currentTime);
+            updateLyrics();
+
+            if (accessGranted && !autoplayAttempted) {
+                autoplayAttempted = true;
+                audio.volume = 0.02;
+                audio.muted = true;
+                audio.play().then(() => {
+                    audio.muted = false;
+                    playbackStatus.hidden = true;
+                    fadeInVolume();
+                }).catch((error) => {
+                    audio.muted = false;
+                    showPlaybackError(error, true);
+                });
+            }
+        });
+
+        audio.addEventListener("error", () => {
+            playbackStatus.textContent = "File audio tidak bisa dimuat. Pastikan MP3 ada di folder audio.";
+            playbackStatus.hidden = false;
+            console.error("Audio gagal dimuat:", audio.error);
+        });
+
+        audio.addEventListener("timeupdate", () => {
+            seekBar.value = audio.currentTime;
+            timeDisplay.textContent = formatTime(audio.currentTime);
+            if (waitForLetter && !letterShown) {
+                updateLetterProgress();
+            }
+            if (audio.paused) {
+                updateLyrics();
+            }
+        });
+
+        audio.addEventListener("ended", () => {
+            playButton.textContent = "Putar lagi";
+        });
+
+        seekBar.addEventListener("input", () => {
+            audio.currentTime = Number(seekBar.value);
+            updateLyrics();
+        });
+    </script>
+</body>
+</html>
